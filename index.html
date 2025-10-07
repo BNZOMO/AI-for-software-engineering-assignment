@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background: #2b6cb0;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2b6cb0;
+    }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .course-card {
+      background: #edf2f7;
+      padding: 1rem;
+      border-radius: 10px;
+      transition: transform 0.2s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      background: #e2e8f0;
+    }
+
+    button {
+      background: #2b6cb0;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1a4f8a;
+    }
+
+    .completed {
+      background: #48bb78 !important;
+    }
+
+    #courseDetails {
+      display: none;
+    }
+
+    .back-btn {
+      background: #718096;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mini E-Learning Platform</h1>
+  </header>
+
+  <div class="container">
+    <div id="home">
+      <h2>Available Courses</h2>
+      <div class="course-list" id="courseList"></div>
+    </div>
+
+    <div id="courseDetails">
+      <button class="back-btn" onclick="goBack()">← Back to Courses</button>
+      <h2 id="courseTitle"></h2>
+      <p id="courseDescription"></p>
+      <button id="completeBtn" onclick="markCompleted()">Mark as Completed</button>
+    </div>
+  </div>
+
+  <script>
+    const courses = [
+      { id: 1, title: "HTML Basics", description: "Learn the fundamentals of HTML.", completed: false },
+      { id: 2, title: "CSS Styling", description: "Understand how to style web pages using CSS.", completed: false },
+      { id: 3, title: "JavaScript Essentials", description: "Get started with interactivity using JavaScript.", completed: false }
+    ];
+
+    const courseList = document.getElementById("courseList");
+    const courseDetails = document.getElementById("courseDetails");
+    const home = document.getElementById("home");
+    const courseTitle = document.getElementById("courseTitle");
+    const courseDescription = document.getElementById("courseDescription");
+    const completeBtn = document.getElementById("completeBtn");
+
+    function loadCourses() {
+      courseList.innerHTML = "";
+      courses.forEach(course => {
+        const card = document.createElement("div");
+        card.className = "course-card";
+        card.innerHTML = `
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <button onclick="viewCourse(${course.id})">${course.completed ? "View (Completed)" : "View Details"}</button>
+        `;
+        courseList.appendChild(card);
+      });
+    }
+
+    function viewCourse(id) {
+      const course = courses.find(c => c.id === id);
+      courseTitle.textContent = course.title;
+      courseDescription.textContent = course.description;
+      completeBtn.textContent = course.completed ? "Completed ✅" : "Mark as Completed";
+      completeBtn.classList.toggle("completed", course.completed);
+      completeBtn.dataset.id = id;
+
+      home.style.display = "none";
+      courseDetails.style.display = "block";
+    }
+
+    function goBack() {
+      home.style.display = "block";
+      courseDetails.style.display = "none";
+      loadCourses();
+    }
+
+    function markCompleted() {
+      const id = parseInt(completeBtn.dataset.id);
+      const course = courses.find(c => c.id === id);
+      course.completed = true;
+      completeBtn.textContent = "Completed ✅";
+      completeBtn.classList.add("completed");
+    }
+
+    loadCourses();
+  </script>
+</body>
+</html>
